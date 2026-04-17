@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3 class="fw-bold mb-4">
+🚫 Blacklist Management
+</h3>
+
+<!-- ADD TO BLACKLIST -->
+
+<div class="row">
+
+<div class="col-md-6">
+
+<div class="glass-card">
+
+<h5>➕ Add to Blacklist</h5>
+
+<hr>
+
+<input
+id="bl_name"
+class="form-control mt-2"
+placeholder="Name"
+>
+
+<input
+id="bl_phone"
+class="form-control mt-2"
+placeholder="Phone Number"
+>
+
+<input
+id="bl_reason"
+class="form-control mt-2"
+placeholder="Reason (fraud, abuse, scam...)"
+>
+
+<button
+class="btn btn-modern mt-3"
+onclick="addBlacklist()"
+>
+
+Add to Blacklist
+
+</button>
+
+</div>
+
+</div>
+
+<!-- QUICK STATS -->
+
+<div class="col-md-6">
+
+<div class="glass-card">
+
+<h5>📊 Blacklist Summary</h5>
+
+<hr>
+
+<p>
+Total Blacklisted:
+<b id="bl_count">0</b>
+</p>
+
+<p class="text-muted">
+Blocked users cannot access marketplace or delivery services.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- BLACKLIST TABLE -->
+
+<div class="row mt-4">
+
+<div class="col-md-12">
+
+<div class="glass-card">
+
+<h5>📜 Blacklisted Users</h5>
+
+<hr>
+
+<table class="table table-hover">
+
+<thead>
+
+<tr>
+
+<th>Name</th>
+<th>Phone</th>
+<th>Reason</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="blacklistTable">
+
+<tr>
+
+<td colspan="4" class="text-center text-muted">
+
+No blacklisted users yet
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+async function addBlacklist() {
+
+const name =
+document.getElementById("bl_name").value;
+
+const phone =
+document.getElementById("bl_phone").value;
+
+const reason =
+document.getElementById("bl_reason").value;
+
+if (!name || !phone || !reason) {
+
+alert("Fill all fields");
+
+return;
+
+}
+
+const res = await fetch("/blacklist/add", {
+
+method: "POST",
+
+headers: {
+"Content-Type": "application/json"
+},
+
+body: JSON.stringify({
+name,
+phone,
+reason
+})
+
+});
+
+loadBlacklist();
+
+}
+
+
+async function loadBlacklist() {
+
+const res = await fetch("/blacklist/list");
+
+const data = await res.json();
+
+let html = "";
+
+data.items.forEach(item => {
+
+html += `
+<tr>
+
+<td>${item.name}</td>
+
+<td>${item.phone}</td>
+
+<td>${item.reason}</td>
+
+<td>
+
+<button
+class="btn btn-sm btn-danger"
+onclick="removeBlacklist(${item.id})"
+>
+
+Remove
+
+</button>
+
+</td>
+
+</tr>
+`;
+
+});
+
+document.getElementById("blacklistTable")
+.innerHTML = html;
+
+document.getElementById("bl_count")
+.innerText = data.items.length;
+
+}
+
+
+async function removeBlacklist(id) {
+
+await fetch(`/blacklist/remove/${id}`);
+
+loadBlacklist();
+
+}
+
+loadBlacklist();
+
+</script>
+
+{% endblock %}

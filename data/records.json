@@ -1,0 +1,135 @@
+import random
+import time
+import json
+import os
+
+def generate_sensor_data():
+    """Simulates real-time IoT sensor readings from a farm."""
+    data = {
+        "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
+        "soil_moisture": round(random.uniform(20.0, 60.0), 2),  # %
+        "soil_temp": round(random.uniform(15.0, 35.0), 2),      # Celsius
+        "nitrogen": round(random.uniform(20, 140), 2),
+        "phosphorus": round(random.uniform(20, 100), 2),
+        "potassium": round(random.uniform(20, 100), 2),
+        "ph": round(random.uniform(5.5, 7.5), 2),
+        "humidity": round(random.uniform(40, 90), 2)
+    }
+    return data
+
+def save_to_log(data, folder="data/sensors"):
+    """Appends readings to a local JSON log file for the AI."""
+    if not os.path.exists(folder):
+        os.makedirs(folder)
+    
+    log_file = os.path.join(folder, "sensor_logs.json")
+    
+    # Load existing logs or start a new list
+    if os.path.exists(log_file):
+        with open(log_file, "r") as f:
+            try:
+                logs = json.load(f)
+            except json.JSONDecodeError:
+                logs = []
+    else:
+        logs = []
+    
+    logs.append(data)
+    
+    # Keep only the last 100 readings to save space
+    with open(log_file, "w") as f:
+        json.dump(logs[-100:], f, indent=4)
+
+if __name__ == "__main__":
+    print("Simulating farm sensors... (Ctrl+C to stop)")
+    try:
+        while True:
+            reading = generate_sensor_data()
+            print(f"Recorded Reading: {reading}")
+            save_to_log(reading)
+            time.sleep(5)  # Updates every 5 seconds
+    except KeyboardInterrupt:
+        print("\nSimulation stopped.")
+
+def generate_report():
+
+    return {
+        "generated_at": datetime.now().isoformat(),
+
+        "financials": {
+            "platform_balance": wallet.WALLET["platform_balance"]
+        },
+
+        "users": {
+            "total_users": len(reputation.REPUTATION),
+            "blacklisted": len(blacklist.BLACKLIST)
+        },
+
+        "risk": {
+            "fraud_cases": len(fraud_ai.FRAUD_LOGS),
+            "withdrawal_risks": len(withdrawal_fraud.WITHDRAWAL_LOGS)
+        },
+
+        "compliance_events": len(compliance.COMPLIANCE_LOGS)
+    }
+
+def export_transactions_csv(filename="transactions.csv"):
+
+    with open(filename, "w", newline="") as file:
+
+        writer = csv.writer(file)
+        writer.writerow(["timestamp", "event_type", "user_id", "amount"])
+
+        for log in compliance.COMPLIANCE_LOGS:
+
+            writer.writerow([
+                log.get("timestamp"),
+                log.get("event_type"),
+                log.get("user_id"),
+                log.get("amount", 0)
+            ])
+
+    return filename
+
+def export_fraud_csv(filename="fraud.csv"):
+
+    with open(filename, "w", newline="") as file:
+
+        writer = csv.writer(file)
+        writer.writerow(["timestamp", "risk_score", "risk_level", "reasons"])
+
+        for f in fraud_ai.FRAUD_LOGS:
+
+            writer.writerow([
+                f.get("timestamp"),
+                f.get("risk_score"),
+                f.get("risk_level"),
+                ",".join(f.get("reasons", []))
+            ])
+
+    return filename
+
+def export_full_package():
+
+    report = generate_report()
+
+    transactions_file = export_transactions_csv()
+    fraud_file = export_fraud_csv()
+
+    package = {
+        "report": report,
+        "files": {
+            "transactions": transactions_file,
+            "fraud": fraud_file
+        }
+    }
+
+    return package
+
+@app.get("/admin/compliance/report")
+def report():
+    return compliance_export.generate_report()
+
+@app.get("/admin/compliance/export")
+def export():
+    return compliance_export.export_full_package()

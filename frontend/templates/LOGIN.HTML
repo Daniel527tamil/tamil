@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tamil AI Secure Access</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+/* ---------- BACKGROUND ---------- */
+
+body {
+
+    margin: 0;
+
+    height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-family: 'Segoe UI', sans-serif;
+
+    background:
+        radial-gradient(circle at top left, #0b1220, #05070d 60%);
+
+    overflow: hidden;
+
+}
+
+/* subtle moving glow */
+
+body::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 600px;
+
+    height: 600px;
+
+    background: rgba(34, 197, 94, 0.15);
+
+    filter: blur(120px);
+
+    top: -100px;
+
+    left: -100px;
+
+    animation: floatGlow 8s infinite alternate ease-in-out;
+
+}
+
+@keyframes floatGlow {
+
+    from { transform: translate(0,0); }
+
+    to { transform: translate(80px,60px); }
+
+}
+
+/* ---------- LOGIN CARD ---------- */
+
+.login-card {
+
+    position: relative;
+
+    width: 380px;
+
+    padding: 35px;
+
+    border-radius: 18px;
+
+    background: rgba(255,255,255,0.06);
+
+    backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    box-shadow:
+        0 0 40px rgba(0,0,0,0.6);
+
+    color: white;
+
+}
+
+/* TITLE */
+
+.login-card h2 {
+
+    text-align: center;
+
+    margin-bottom: 10px;
+
+    font-weight: 600;
+
+    color: #22c55e;
+
+    letter-spacing: 1px;
+
+}
+
+/* SUBTEXT */
+
+.login-card p {
+
+    text-align: center;
+
+    color: rgba(255,255,255,0.6);
+
+    font-size: 0.9rem;
+
+}
+
+/* INPUTS */
+
+input {
+
+    background: rgba(255,255,255,0.05) !important;
+
+    border: 1px solid rgba(255,255,255,0.1) !important;
+
+    color: white !important;
+
+    border-radius: 10px !important;
+
+}
+
+input::placeholder {
+
+    color: rgba(255,255,255,0.4);
+
+}
+
+/* BUTTON */
+
+.btn-modern {
+
+    width: 100%;
+
+    margin-top: 10px;
+
+    background: linear-gradient(90deg, #22c55e, #16a34a);
+
+    border: none;
+
+    padding: 10px;
+
+    border-radius: 10px;
+
+    color: white;
+
+    font-weight: 500;
+
+    box-shadow: 0 0 15px rgba(34,197,94,0.25);
+
+    transition: 0.2s;
+
+}
+
+.btn-modern:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 0 25px rgba(34,197,94,0.4);
+
+}
+
+/* ERROR TEXT */
+
+#error {
+
+    text-align: center;
+
+    color: #f87171;
+
+    margin-top: 10px;
+
+    font-size: 0.85rem;
+
+}
+
+/* small sci-fi line */
+
+.line {
+
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(34,197,94,0.5),
+        transparent
+    );
+
+    margin: 15px 0;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="login-card">
+
+<h2>🌾 TAMIL AI</h2>
+
+<p>Secure Farm Intelligence Access</p>
+
+<div class="line"></div>
+
+<!-- FORM -->
+
+<input
+id="username"
+class="form-control mb-3"
+placeholder="Username"
+/>
+
+<input
+id="password"
+type="password"
+class="form-control mb-3"
+placeholder="Password"
+/>
+
+<button class="btn-modern" onclick="login()">
+
+Access System
+
+</button>
+
+<div id="error"></div>
+
+</div>
+
+<script>
+
+async function login() {
+
+const username =
+document.getElementById("username").value;
+
+const password =
+document.getElementById("password").value;
+
+const res = await fetch("/login", {
+
+method: "POST",
+
+headers: {
+"Content-Type": "application/json"
+},
+
+body: JSON.stringify({
+username,
+password
+})
+
+});
+
+const data = await res.json();
+
+if (data.success) {
+
+window.location.href = "/index";
+
+} else {
+
+document.getElementById("error")
+.innerText = "Access Denied";
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>

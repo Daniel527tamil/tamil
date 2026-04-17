@@ -1,0 +1,1851 @@
+{
+"maize": {
+"category": "field_crop",
+"type": "cereal",
+"growing_period_days": 120,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "25-35 bags/acre",
+"market_demand": "High"
+},
+
+"wheat": {
+"category": "field_crop",
+"type": "cereal",
+"growing_period_days": 120,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "18-25 bags/acre",
+"market_demand": "High"
+},
+
+"rice": {
+"category": "field_crop",
+"type": "cereal",
+"growing_period_days": 130,
+"soil_type": "Clay",
+"water_requirement": "High",
+"average_yield": "20-30 bags/acre",
+"market_demand": "High"
+},
+
+"sorghum": {
+"category": "field_crop",
+"type": "cereal",
+"growing_period_days": 110,
+"soil_type": "Sandy loam",
+"water_requirement": "Low",
+"average_yield": "15-20 bags/acre",
+"market_demand": "Medium"
+},
+
+"millet": {
+"category": "field_crop",
+"type": "cereal",
+"growing_period_days": 90,
+"soil_type": "Sandy",
+"water_requirement": "Low",
+"average_yield": "10-18 bags/acre",
+"market_demand": "Medium"
+},
+
+"barley": {
+"category": "field_crop",
+"type": "cereal",
+"growing_period_days": 100,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "18-24 bags/acre",
+"market_demand": "Medium"
+},
+
+"oats": {
+"category": "field_crop",
+"type": "cereal",
+"growing_period_days": 100,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "15-22 bags/acre",
+"market_demand": "Medium"
+},
+
+"rye": {
+"category": "field_crop",
+"type": "cereal",
+"growing_period_days": 95,
+"soil_type": "Sandy loam",
+"water_requirement": "Low",
+"average_yield": "14-20 bags/acre",
+"market_demand": "Low"
+},
+
+"triticale": {
+"category": "field_crop",
+"type": "cereal",
+"growing_period_days": 110,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "18-26 bags/acre",
+"market_demand": "Medium"
+},
+
+"teff": {
+"category": "field_crop",
+"type": "cereal",
+"growing_period_days": 90,
+"soil_type": "Well-drained",
+"water_requirement": "Low",
+"average_yield": "10-16 bags/acre",
+"market_demand": "Medium"
+},
+
+"finger_millet": {
+"category": "field_crop",
+"type": "cereal",
+"growing_period_days": 100,
+"soil_type": "Loamy",
+"water_requirement": "Low",
+"average_yield": "12-18 bags/acre",
+"market_demand": "Medium"
+},
+
+"pearl_millet": {
+"category": "field_crop",
+"type": "cereal",
+"growing_period_days": 85,
+"soil_type": "Sandy",
+"water_requirement": "Low",
+"average_yield": "10-16 bags/acre",
+"market_demand": "Medium"
+},
+
+"foxtail_millet": {
+"category": "field_crop",
+"type": "cereal",
+"growing_period_days": 80,
+"soil_type": "Sandy loam",
+"water_requirement": "Low",
+"average_yield": "8-14 bags/acre",
+"market_demand": "Low"
+},
+
+"proso_millet": {
+"category": "field_crop",
+"type": "cereal",
+"growing_period_days": 75,
+"soil_type": "Well-drained",
+"water_requirement": "Low",
+"average_yield": "8-12 bags/acre",
+"market_demand": "Low"
+},
+
+"barnyard_millet": {
+"category": "field_crop",
+"type": "cereal",
+"growing_period_days": 70,
+"soil_type": "Sandy",
+"water_requirement": "Low",
+"average_yield": "6-10 bags/acre",
+"market_demand": "Low"
+},
+
+"kodo_millet": {
+"category": "field_crop",
+"type": "cereal",
+"growing_period_days": 90,
+"soil_type": "Loamy",
+"water_requirement": "Low",
+"average_yield": "8-14 bags/acre",
+"market_demand": "Low"
+},
+
+"little_millet": {
+"category": "field_crop",
+"type": "cereal",
+"growing_period_days": 85,
+"soil_type": "Well-drained",
+"water_requirement": "Low",
+"average_yield": "8-13 bags/acre",
+"market_demand": "Low"
+},
+
+"job_tears": {
+"category": "field_crop",
+"type": "cereal",
+"growing_period_days": 120,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "12-18 bags/acre",
+"market_demand": "Low"
+},
+
+"wild_rice": {
+"category": "field_crop",
+"type": "cereal",
+"growing_period_days": 130,
+"soil_type": "Wetlands",
+"water_requirement": "High",
+"average_yield": "14-20 bags/acre",
+"market_demand": "Low"
+},
+
+"quinoa": {
+"category": "field_crop",
+"type": "pseudo_cereal",
+"growing_period_days": 110,
+"soil_type": "Well-drained",
+"water_requirement": "Low",
+"average_yield": "10-16 bags/acre",
+"market_demand": "High"
+}
+}
+,
+"amaranth_grain": {
+"category": "field_crop",
+"type": "pseudo_cereal",
+"growing_period_days": 95,
+"soil_type": "Well-drained loam",
+"water_requirement": "Low",
+"average_yield": "8-14 bags/acre",
+"market_demand": "Medium"
+},
+
+"buckwheat": {
+"category": "field_crop",
+"type": "pseudo_cereal",
+"growing_period_days": 75,
+"soil_type": "Well-drained",
+"water_requirement": "Low",
+"average_yield": "10-15 bags/acre",
+"market_demand": "Medium"
+},
+
+"cassava": {
+"category": "field_crop",
+"type": "root_crop",
+"growing_period_days": 300,
+"soil_type": "Sandy loam",
+"water_requirement": "Low",
+"average_yield": "8-15 tons/acre",
+"market_demand": "High"
+},
+
+"sweet_potato": {
+"category": "field_crop",
+"type": "root_crop",
+"growing_period_days": 120,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "6-10 tons/acre",
+"market_demand": "High"
+},
+
+"irish_potato": {
+"category": "field_crop",
+"type": "tuber_crop",
+"growing_period_days": 110,
+"soil_type": "Well-drained loam",
+"water_requirement": "Moderate",
+"average_yield": "7-12 tons/acre",
+"market_demand": "High"
+},
+
+"yam": {
+"category": "field_crop",
+"type": "tuber_crop",
+"growing_period_days": 240,
+"soil_type": "Sandy loam",
+"water_requirement": "Moderate",
+"average_yield": "6-10 tons/acre",
+"market_demand": "High"
+},
+
+"taro": {
+"category": "field_crop",
+"type": "tuber_crop",
+"growing_period_days": 200,
+"soil_type": "Clay loam",
+"water_requirement": "High",
+"average_yield": "5-9 tons/acre",
+"market_demand": "Medium"
+},
+
+"arrowroot": {
+"category": "field_crop",
+"type": "tuber_crop",
+"growing_period_days": 240,
+"soil_type": "Clay",
+"water_requirement": "High",
+"average_yield": "5-8 tons/acre",
+"market_demand": "Medium"
+},
+
+"cocoyam": {
+"category": "field_crop",
+"type": "tuber_crop",
+"growing_period_days": 210,
+"soil_type": "Clay loam",
+"water_requirement": "High",
+"average_yield": "4-7 tons/acre",
+"market_demand": "Medium"
+},
+
+"plantain": {
+"category": "field_crop",
+"type": "fruit_crop",
+"growing_period_days": 365,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "8-15 tons/acre",
+"market_demand": "High"
+},
+
+"sugarcane": {
+"category": "field_crop",
+"type": "industrial_crop",
+"growing_period_days": 365,
+"soil_type": "Loamy",
+"water_requirement": "High",
+"average_yield": "30-50 tons/acre",
+"market_demand": "High"
+},
+
+"cotton": {
+"category": "field_crop",
+"type": "fiber_crop",
+"growing_period_days": 180,
+"soil_type": "Well-drained loam",
+"water_requirement": "Moderate",
+"average_yield": "1-2 tons/acre",
+"market_demand": "High"
+},
+
+"jute": {
+"category": "field_crop",
+"type": "fiber_crop",
+"growing_period_days": 120,
+"soil_type": "Alluvial",
+"water_requirement": "High",
+"average_yield": "1.5-2.5 tons/acre",
+"market_demand": "Medium"
+},
+
+"hemp": {
+"category": "field_crop",
+"type": "fiber_crop",
+"growing_period_days": 120,
+"soil_type": "Well-drained loam",
+"water_requirement": "Moderate",
+"average_yield": "1-2 tons/acre",
+"market_demand": "Medium"
+},
+
+"flax": {
+"category": "field_crop",
+"type": "fiber_crop",
+"growing_period_days": 100,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "0.8-1.5 tons/acre",
+"market_demand": "Medium"
+},
+
+"sunflower": {
+"category": "field_crop",
+"type": "oil_crop",
+"growing_period_days": 100,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "10-18 bags/acre",
+"market_demand": "High"
+},
+
+"soybean": {
+"category": "field_crop",
+"type": "oil_crop",
+"growing_period_days": 110,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "12-20 bags/acre",
+"market_demand": "High"
+},
+
+"canola": {
+"category": "field_crop",
+"type": "oil_crop",
+"growing_period_days": 110,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "10-18 bags/acre",
+"market_demand": "Medium"
+},
+
+"sesame": {
+"category": "field_crop",
+"type": "oil_crop",
+"growing_period_days": 95,
+"soil_type": "Sandy loam",
+"water_requirement": "Low",
+"average_yield": "8-14 bags/acre",
+"market_demand": "High"
+},
+
+"groundnut": {
+"category": "field_crop",
+"type": "oil_crop",
+"growing_period_days": 110,
+"soil_type": "Sandy loam",
+"water_requirement": "Moderate",
+"average_yield": "10-18 bags/acre",
+"market_demand": "High"
+},
+
+"castor_bean": {
+"category": "field_crop",
+"type": "oil_crop",
+"growing_period_days": 150,
+"soil_type": "Well-drained",
+"water_requirement": "Low",
+"average_yield": "8-12 bags/acre",
+"market_demand": "Medium"
+},
+
+"safflower": {
+"category": "field_crop",
+"type": "oil_crop",
+"growing_period_days": 120,
+"soil_type": "Well-drained",
+"water_requirement": "Low",
+"average_yield": "8-14 bags/acre",
+"market_demand": "Medium"
+},
+
+"mustard": {
+"category": "field_crop",
+"type": "oil_crop",
+"growing_period_days": 95,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "8-15 bags/acre",
+"market_demand": "High"
+},
+
+"rapeseed": {
+"category": "field_crop",
+"type": "oil_crop",
+"growing_period_days": 100,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "10-18 bags/acre",
+"market_demand": "Medium"
+},
+
+"linseed": {
+"category": "field_crop",
+"type": "oil_crop",
+"growing_period_days": 100,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "8-14 bags/acre",
+"market_demand": "Medium"
+}
+,
+"common_beans": {
+"category": "field_crop",
+"type": "legume",
+"growing_period_days": 90,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "8-12 bags/acre",
+"market_demand": "High"
+},
+
+"kidney_beans": {
+"category": "field_crop",
+"type": "legume",
+"growing_period_days": 95,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "7-11 bags/acre",
+"market_demand": "High"
+},
+
+"black_beans": {
+"category": "field_crop",
+"type": "legume",
+"growing_period_days": 90,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "7-10 bags/acre",
+"market_demand": "Medium"
+},
+
+"soybeans": {
+"category": "field_crop",
+"type": "legume",
+"growing_period_days": 110,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "12-18 bags/acre",
+"market_demand": "High"
+},
+
+"cowpeas": {
+"category": "field_crop",
+"type": "legume",
+"growing_period_days": 80,
+"soil_type": "Sandy loam",
+"water_requirement": "Low",
+"average_yield": "6-10 bags/acre",
+"market_demand": "High"
+},
+
+"pigeon_peas": {
+"category": "field_crop",
+"type": "legume",
+"growing_period_days": 150,
+"soil_type": "Well-drained",
+"water_requirement": "Low",
+"average_yield": "6-9 bags/acre",
+"market_demand": "High"
+},
+
+"chickpeas": {
+"category": "field_crop",
+"type": "legume",
+"growing_period_days": 100,
+"soil_type": "Well-drained",
+"water_requirement": "Low",
+"average_yield": "7-12 bags/acre",
+"market_demand": "High"
+},
+
+"lentils": {
+"category": "field_crop",
+"type": "legume",
+"growing_period_days": 100,
+"soil_type": "Well-drained",
+"water_requirement": "Low",
+"average_yield": "6-10 bags/acre",
+"market_demand": "High"
+},
+
+"green_grams": {
+"category": "field_crop",
+"type": "legume",
+"growing_period_days": 75,
+"soil_type": "Sandy loam",
+"water_requirement": "Low",
+"average_yield": "5-8 bags/acre",
+"market_demand": "High"
+},
+
+"black_grams": {
+"category": "field_crop",
+"type": "legume",
+"growing_period_days": 80,
+"soil_type": "Well-drained",
+"water_requirement": "Low",
+"average_yield": "5-9 bags/acre",
+"market_demand": "Medium"
+},
+
+"alfalfa": {
+"category": "field_crop",
+"type": "forage",
+"growing_period_days": 60,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "4-6 tons/acre",
+"market_demand": "High"
+},
+
+"napier_grass": {
+"category": "field_crop",
+"type": "forage",
+"growing_period_days": 90,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "15-25 tons/acre",
+"market_demand": "High"
+},
+
+"rhodes_grass": {
+"category": "field_crop",
+"type": "forage",
+"growing_period_days": 75,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "10-18 tons/acre",
+"market_demand": "High"
+},
+
+"guinea_grass": {
+"category": "field_crop",
+"type": "forage",
+"growing_period_days": 80,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "12-20 tons/acre",
+"market_demand": "Medium"
+},
+
+"setaria_grass": {
+"category": "field_crop",
+"type": "forage",
+"growing_period_days": 70,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "10-16 tons/acre",
+"market_demand": "Medium"
+},
+
+"brachiaria": {
+"category": "field_crop",
+"type": "forage",
+"growing_period_days": 75,
+"soil_type": "Well-drained",
+"water_requirement": "Low",
+"average_yield": "12-18 tons/acre",
+"market_demand": "High"
+},
+
+"clover": {
+"category": "field_crop",
+"type": "forage",
+"growing_period_days": 60,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "6-10 tons/acre",
+"market_demand": "Medium"
+},
+
+"desmodium": {
+"category": "field_crop",
+"type": "forage",
+"growing_period_days": 75,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "8-12 tons/acre",
+"market_demand": "High"
+},
+
+"lucerne": {
+"category": "field_crop",
+"type": "forage",
+"growing_period_days": 60,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "5-8 tons/acre",
+"market_demand": "High"
+},
+
+"fodder_maize": {
+"category": "field_crop",
+"type": "forage",
+"growing_period_days": 75,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "12-20 tons/acre",
+"market_demand": "High"
+}
+,
+"tobacco": {
+"category": "field_crop",
+"type": "industrial_crop",
+"growing_period_days": 120,
+"soil_type": "Well-drained loam",
+"water_requirement": "Moderate",
+"average_yield": "1-2 tons/acre",
+"market_demand": "High"
+},
+
+"coffee": {
+"category": "field_crop",
+"type": "cash_crop",
+"growing_period_days": 900,
+"soil_type": "Volcanic loam",
+"water_requirement": "Moderate",
+"average_yield": "0.8-1.5 tons/acre",
+"market_demand": "High"
+},
+
+"tea": {
+"category": "field_crop",
+"type": "cash_crop",
+"growing_period_days": 1000,
+"soil_type": "Acidic soil",
+"water_requirement": "High",
+"average_yield": "2-4 tons/acre",
+"market_demand": "High"
+},
+
+"cocoa": {
+"category": "field_crop",
+"type": "cash_crop",
+"growing_period_days": 1000,
+"soil_type": "Well-drained loam",
+"water_requirement": "High",
+"average_yield": "0.5-1 ton/acre",
+"market_demand": "High"
+},
+
+"rubber": {
+"category": "field_crop",
+"type": "industrial_crop",
+"growing_period_days": 1200,
+"soil_type": "Well-drained",
+"water_requirement": "High",
+"average_yield": "1-2 tons/acre",
+"market_demand": "High"
+},
+
+"sisal": {
+"category": "field_crop",
+"type": "fiber_crop",
+"growing_period_days": 720,
+"soil_type": "Dry sandy soil",
+"water_requirement": "Low",
+"average_yield": "1-2 tons/acre",
+"market_demand": "Medium"
+},
+
+"bamboo": {
+"category": "field_crop",
+"type": "industrial_crop",
+"growing_period_days": 730,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "10-20 tons/acre",
+"market_demand": "Medium"
+},
+
+"kenaf": {
+"category": "field_crop",
+"type": "fiber_crop",
+"growing_period_days": 150,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "2-4 tons/acre",
+"market_demand": "Medium"
+},
+
+"roselle": {
+"category": "field_crop",
+"type": "industrial_crop",
+"growing_period_days": 150,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "1-3 tons/acre",
+"market_demand": "Medium"
+},
+
+"stevia": {
+"category": "field_crop",
+"type": "industrial_crop",
+"growing_period_days": 120,
+"soil_type": "Well-drained loam",
+"water_requirement": "Moderate",
+"average_yield": "1-2 tons/acre",
+"market_demand": "High"
+},
+
+"indigo": {
+"category": "field_crop",
+"type": "industrial_crop",
+"growing_period_days": 150,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "1-2 tons/acre",
+"market_demand": "Low"
+},
+
+"guar": {
+"category": "field_crop",
+"type": "industrial_crop",
+"growing_period_days": 90,
+"soil_type": "Sandy loam",
+"water_requirement": "Low",
+"average_yield": "6-10 bags/acre",
+"market_demand": "Medium"
+},
+
+"fenugreek": {
+"category": "field_crop",
+"type": "industrial_crop",
+"growing_period_days": 95,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "6-10 bags/acre",
+"market_demand": "Medium"
+},
+
+"chicory": {
+"category": "field_crop",
+"type": "industrial_crop",
+"growing_period_days": 120,
+"soil_type": "Well-drained loam",
+"water_requirement": "Moderate",
+"average_yield": "5-8 tons/acre",
+"market_demand": "Medium"
+},
+
+"sugar_beet": {
+"category": "field_crop",
+"type": "industrial_crop",
+"growing_period_days": 180,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "15-25 tons/acre",
+"market_demand": "High"
+},
+
+"fodder_beet": {
+"category": "field_crop",
+"type": "forage",
+"growing_period_days": 160,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "20-30 tons/acre",
+"market_demand": "Medium"
+},
+
+"turnip": {
+"category": "field_crop",
+"type": "root_crop",
+"growing_period_days": 75,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "6-10 tons/acre",
+"market_demand": "Medium"
+},
+
+"rutabaga": {
+"category": "field_crop",
+"type": "root_crop",
+"growing_period_days": 90,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "6-10 tons/acre",
+"market_demand": "Medium"
+},
+
+"fodder_turnip": {
+"category": "field_crop",
+"type": "forage",
+"growing_period_days": 75,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "10-18 tons/acre",
+"market_demand": "Medium"
+},
+
+"forage_sorghum": {
+"category": "field_crop",
+"type": "forage",
+"growing_period_days": 80,
+"soil_type": "Sandy loam",
+"water_requirement": "Low",
+"average_yield": "12-20 tons/acre",
+"market_demand": "High"
+}
+,
+"tomato": {
+"category": "vegetable",
+"type": "fruit_vegetable",
+"growing_period_days": 90,
+"soil_type": "Well-drained loam",
+"water_requirement": "Moderate",
+"average_yield": "15-25 tons/acre",
+"market_demand": "Very High"
+},
+
+"onion": {
+"category": "vegetable",
+"type": "bulb",
+"growing_period_days": 120,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "10-18 tons/acre",
+"market_demand": "Very High"
+},
+
+"cabbage": {
+"category": "vegetable",
+"type": "leafy",
+"growing_period_days": 90,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "18-25 tons/acre",
+"market_demand": "High"
+},
+
+"kale": {
+"category": "vegetable",
+"type": "leafy",
+"growing_period_days": 60,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "8-12 tons/acre",
+"market_demand": "High"
+},
+
+"spinach": {
+"category": "vegetable",
+"type": "leafy",
+"growing_period_days": 45,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "6-10 tons/acre",
+"market_demand": "High"
+},
+
+"lettuce": {
+"category": "vegetable",
+"type": "leafy",
+"growing_period_days": 45,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "5-8 tons/acre",
+"market_demand": "High"
+},
+
+"carrot": {
+"category": "vegetable",
+"type": "root",
+"growing_period_days": 90,
+"soil_type": "Sandy loam",
+"water_requirement": "Moderate",
+"average_yield": "10-15 tons/acre",
+"market_demand": "High"
+},
+
+"beetroot": {
+"category": "vegetable",
+"type": "root",
+"growing_period_days": 80,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "8-12 tons/acre",
+"market_demand": "Medium"
+},
+
+"radish": {
+"category": "vegetable",
+"type": "root",
+"growing_period_days": 35,
+"soil_type": "Sandy loam",
+"water_requirement": "Moderate",
+"average_yield": "6-9 tons/acre",
+"market_demand": "Medium"
+},
+
+"capsicum": {
+"category": "vegetable",
+"type": "fruit_vegetable",
+"growing_period_days": 90,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "12-20 tons/acre",
+"market_demand": "High"
+},
+
+"green_pepper": {
+"category": "vegetable",
+"type": "fruit_vegetable",
+"growing_period_days": 85,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "10-18 tons/acre",
+"market_demand": "High"
+},
+
+"red_pepper": {
+"category": "vegetable",
+"type": "fruit_vegetable",
+"growing_period_days": 95,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "10-18 tons/acre",
+"market_demand": "High"
+},
+
+"chilli": {
+"category": "vegetable",
+"type": "spice",
+"growing_period_days": 95,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "8-15 tons/acre",
+"market_demand": "High"
+},
+
+"eggplant": {
+"category": "vegetable",
+"type": "fruit_vegetable",
+"growing_period_days": 95,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "10-16 tons/acre",
+"market_demand": "Medium"
+},
+
+"okra": {
+"category": "vegetable",
+"type": "fruit_vegetable",
+"growing_period_days": 60,
+"soil_type": "Sandy loam",
+"water_requirement": "Moderate",
+"average_yield": "6-10 tons/acre",
+"market_demand": "Medium"
+}
+,
+"cucumber": {
+"category": "vegetable",
+"type": "fruit_vegetable",
+"growing_period_days": 60,
+"soil_type": "Well-drained loam",
+"water_requirement": "High",
+"average_yield": "12-20 tons/acre",
+"market_demand": "High"
+},
+
+"zucchini": {
+"category": "vegetable",
+"type": "fruit_vegetable",
+"growing_period_days": 55,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "10-18 tons/acre",
+"market_demand": "Medium"
+},
+
+"pumpkin": {
+"category": "vegetable",
+"type": "fruit_vegetable",
+"growing_period_days": 100,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "15-25 tons/acre",
+"market_demand": "High"
+},
+
+"squash": {
+"category": "vegetable",
+"type": "fruit_vegetable",
+"growing_period_days": 90,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "12-22 tons/acre",
+"market_demand": "Medium"
+},
+
+"bottle_gourd": {
+"category": "vegetable",
+"type": "fruit_vegetable",
+"growing_period_days": 85,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "10-18 tons/acre",
+"market_demand": "Medium"
+},
+
+"bitter_gourd": {
+"category": "vegetable",
+"type": "fruit_vegetable",
+"growing_period_days": 90,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "8-14 tons/acre",
+"market_demand": "Medium"
+},
+
+"ridge_gourd": {
+"category": "vegetable",
+"type": "fruit_vegetable",
+"growing_period_days": 80,
+"soil_type": "Sandy loam",
+"water_requirement": "Moderate",
+"average_yield": "8-12 tons/acre",
+"market_demand": "Medium"
+},
+
+"sponge_gourd": {
+"category": "vegetable",
+"type": "fruit_vegetable",
+"growing_period_days": 85,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "8-13 tons/acre",
+"market_demand": "Medium"
+},
+
+"snake_gourd": {
+"category": "vegetable",
+"type": "fruit_vegetable",
+"growing_period_days": 90,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "10-16 tons/acre",
+"market_demand": "Low"
+},
+
+"ivy_gourd": {
+"category": "vegetable",
+"type": "fruit_vegetable",
+"growing_period_days": 70,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "6-10 tons/acre",
+"market_demand": "Medium"
+},
+
+"amaranth_leaf": {
+"category": "vegetable",
+"type": "leafy",
+"growing_period_days": 45,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "5-9 tons/acre",
+"market_demand": "High"
+},
+
+"cowpea_leaves": {
+"category": "vegetable",
+"type": "leafy",
+"growing_period_days": 40,
+"soil_type": "Sandy loam",
+"water_requirement": "Low",
+"average_yield": "4-7 tons/acre",
+"market_demand": "High"
+},
+
+"pumpkin_leaves": {
+"category": "vegetable",
+"type": "leafy",
+"growing_period_days": 35,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "5-8 tons/acre",
+"market_demand": "High"
+},
+
+"nightshade": {
+"category": "vegetable",
+"type": "leafy",
+"growing_period_days": 45,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "4-8 tons/acre",
+"market_demand": "High"
+},
+
+"collard_greens": {
+"category": "vegetable",
+"type": "leafy",
+"growing_period_days": 60,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "6-10 tons/acre",
+"market_demand": "High"
+},
+
+"mustard_greens": {
+"category": "vegetable",
+"type": "leafy",
+"growing_period_days": 50,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "5-9 tons/acre",
+"market_demand": "High"
+},
+
+"water_spinach": {
+"category": "vegetable",
+"type": "leafy",
+"growing_period_days": 45,
+"soil_type": "Wet soil",
+"water_requirement": "High",
+"average_yield": "8-12 tons/acre",
+"market_demand": "Medium"
+},
+
+"celery": {
+"category": "vegetable",
+"type": "stem",
+"growing_period_days": 90,
+"soil_type": "Loamy",
+"water_requirement": "High",
+"average_yield": "10-15 tons/acre",
+"market_demand": "Medium"
+},
+
+"leek": {
+"category": "vegetable",
+"type": "bulb_stem",
+"growing_period_days": 120,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "8-12 tons/acre",
+"market_demand": "Medium"
+},
+
+"spring_onion": {
+"category": "vegetable",
+"type": "bulb",
+"growing_period_days": 60,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "6-10 tons/acre",
+"market_demand": "High"
+},
+
+"garlic": {
+"category": "vegetable",
+"type": "bulb",
+"growing_period_days": 150,
+"soil_type": "Well-drained",
+"water_requirement": "Low",
+"average_yield": "4-8 tons/acre",
+"market_demand": "High"
+},
+
+"ginger": {
+"category": "vegetable",
+"type": "rhizome",
+"growing_period_days": 240,
+"soil_type": "Loamy",
+"water_requirement": "High",
+"average_yield": "10-18 tons/acre",
+"market_demand": "Very High"
+},
+
+"turmeric": {
+"category": "vegetable",
+"type": "rhizome",
+"growing_period_days": 270,
+"soil_type": "Loamy",
+"water_requirement": "High",
+"average_yield": "8-15 tons/acre",
+"market_demand": "High"
+},
+
+"horseradish": {
+"category": "vegetable",
+"type": "root",
+"growing_period_days": 150,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "6-10 tons/acre",
+"market_demand": "Medium"
+},
+
+"artichoke": {
+"category": "vegetable",
+"type": "flower",
+"growing_period_days": 180,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "8-14 tons/acre",
+"market_demand": "Medium"
+},
+
+"asparagus": {
+"category": "vegetable",
+"type": "stem",
+"growing_period_days": 300,
+"soil_type": "Sandy loam",
+"water_requirement": "Moderate",
+"average_yield": "5-9 tons/acre",
+"market_demand": "High"
+},
+
+"okra_red": {
+"category": "vegetable",
+"type": "fruit_vegetable",
+"growing_period_days": 60,
+"soil_type": "Sandy loam",
+"water_requirement": "Moderate",
+"average_yield": "6-10 tons/acre",
+"market_demand": "Medium"
+}
+,
+"banana": {
+"category": "fruit",
+"type": "tropical_fruit",
+"growing_period_days": 365,
+"soil_type": "Loamy",
+"water_requirement": "High",
+"average_yield": "20-40 tons/acre",
+"market_demand": "Very High"
+},
+
+"plantain": {
+"category": "fruit",
+"type": "tropical_fruit",
+"growing_period_days": 365,
+"soil_type": "Loamy",
+"water_requirement": "High",
+"average_yield": "15-30 tons/acre",
+"market_demand": "High"
+},
+
+"mango": {
+"category": "fruit",
+"type": "tree_fruit",
+"growing_period_days": 900,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "10-25 tons/acre",
+"market_demand": "Very High"
+},
+
+"avocado": {
+"category": "fruit",
+"type": "tree_fruit",
+"growing_period_days": 1000,
+"soil_type": "Volcanic loam",
+"water_requirement": "Moderate",
+"average_yield": "8-20 tons/acre",
+"market_demand": "Very High"
+},
+
+"orange": {
+"category": "fruit",
+"type": "citrus",
+"growing_period_days": 800,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "15-25 tons/acre",
+"market_demand": "High"
+},
+
+"lemon": {
+"category": "fruit",
+"type": "citrus",
+"growing_period_days": 800,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "12-22 tons/acre",
+"market_demand": "High"
+},
+
+"lime": {
+"category": "fruit",
+"type": "citrus",
+"growing_period_days": 800,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "10-18 tons/acre",
+"market_demand": "High"
+},
+
+"grapefruit": {
+"category": "fruit",
+"type": "citrus",
+"growing_period_days": 900,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "15-25 tons/acre",
+"market_demand": "Medium"
+},
+
+"tangerine": {
+"category": "fruit",
+"type": "citrus",
+"growing_period_days": 800,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "12-20 tons/acre",
+"market_demand": "High"
+},
+
+"passion_fruit": {
+"category": "fruit",
+"type": "vine_fruit",
+"growing_period_days": 240,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "10-18 tons/acre",
+"market_demand": "Very High"
+},
+
+"pineapple": {
+"category": "fruit",
+"type": "tropical_fruit",
+"growing_period_days": 540,
+"soil_type": "Sandy loam",
+"water_requirement": "Moderate",
+"average_yield": "20-35 tons/acre",
+"market_demand": "Very High"
+},
+
+"watermelon": {
+"category": "fruit",
+"type": "melon",
+"growing_period_days": 90,
+"soil_type": "Sandy loam",
+"water_requirement": "High",
+"average_yield": "25-40 tons/acre",
+"market_demand": "High"
+},
+
+"melon": {
+"category": "fruit",
+"type": "melon",
+"growing_period_days": 85,
+"soil_type": "Sandy loam",
+"water_requirement": "High",
+"average_yield": "20-35 tons/acre",
+"market_demand": "High"
+},
+
+"strawberry": {
+"category": "fruit",
+"type": "berry",
+"growing_period_days": 120,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "10-18 tons/acre",
+"market_demand": "Very High"
+},
+
+"blueberry": {
+"category": "fruit",
+"type": "berry",
+"growing_period_days": 150,
+"soil_type": "Acidic",
+"water_requirement": "Moderate",
+"average_yield": "8-14 tons/acre",
+"market_demand": "Very High"
+},
+
+"raspberry": {
+"category": "fruit",
+"type": "berry",
+"growing_period_days": 150,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "6-12 tons/acre",
+"market_demand": "High"
+},
+
+"blackberry": {
+"category": "fruit",
+"type": "berry",
+"growing_period_days": 150,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "6-12 tons/acre",
+"market_demand": "High"
+},
+
+"grape": {
+"category": "fruit",
+"type": "vine_fruit",
+"growing_period_days": 180,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "10-20 tons/acre",
+"market_demand": "Very High"
+},
+
+"guava": {
+"category": "fruit",
+"type": "tropical_fruit",
+"growing_period_days": 700,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "15-30 tons/acre",
+"market_demand": "High"
+},
+
+"papaya": {
+"category": "fruit",
+"type": "tropical_fruit",
+"growing_period_days": 270,
+"soil_type": "Well-drained",
+"water_requirement": "High",
+"average_yield": "25-45 tons/acre",
+"market_demand": "Very High"
+},
+
+"pawpaw": {
+"category": "fruit",
+"type": "tropical_fruit",
+"growing_period_days": 270,
+"soil_type": "Well-drained",
+"water_requirement": "High",
+"average_yield": "20-40 tons/acre",
+"market_demand": "High"
+},
+
+"apple": {
+"category": "fruit",
+"type": "temperate_fruit",
+"growing_period_days": 1000,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "15-30 tons/acre",
+"market_demand": "Very High"
+},
+
+"pear": {
+"category": "fruit",
+"type": "temperate_fruit",
+"growing_period_days": 1000,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "12-25 tons/acre",
+"market_demand": "High"
+},
+
+"peach": {
+"category": "fruit",
+"type": "stone_fruit",
+"growing_period_days": 900,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "10-20 tons/acre",
+"market_demand": "High"
+},
+
+"plum": {
+"category": "fruit",
+"type": "stone_fruit",
+"growing_period_days": 900,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "10-18 tons/acre",
+"market_demand": "High"
+},
+
+"cherry": {
+"category": "fruit",
+"type": "stone_fruit",
+"growing_period_days": 900,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "8-15 tons/acre",
+"market_demand": "High"
+},
+
+"coconut": {
+"category": "fruit",
+"type": "tree_fruit",
+"growing_period_days": 1200,
+"soil_type": "Sandy",
+"water_requirement": "High",
+"average_yield": "10-25 tons/acre",
+"market_demand": "Very High"
+},
+
+"date_palm": {
+"category": "fruit",
+"type": "dry_fruit",
+"growing_period_days": 1500,
+"soil_type": "Sandy",
+"water_requirement": "Low",
+"average_yield": "8-18 tons/acre",
+"market_demand": "High"
+},
+
+"fig": {
+"category": "fruit",
+"type": "tree_fruit",
+"growing_period_days": 900,
+"soil_type": "Well-drained",
+"water_requirement": "Low",
+"average_yield": "8-14 tons/acre",
+"market_demand": "Medium"
+},
+
+"pomegranate": {
+"category": "fruit",
+"type": "tree_fruit",
+"growing_period_days": 800,
+"soil_type": "Well-drained",
+"water_requirement": "Low",
+"average_yield": "12-20 tons/acre",
+"market_demand": "Very High"
+}
+,
+"kiwi": {
+"category": "fruit",
+"type": "berry_fruit",
+"growing_period_days": 900,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "10-18 tons/acre",
+"market_demand": "High"
+},
+
+"dragon_fruit": {
+"category": "fruit",
+"type": "exotic_fruit",
+"growing_period_days": 600,
+"soil_type": "Sandy loam",
+"water_requirement": "Low",
+"average_yield": "15-25 tons/acre",
+"market_demand": "Very High"
+},
+
+"lychee": {
+"category": "fruit",
+"type": "tropical_fruit",
+"growing_period_days": 1000,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "12-20 tons/acre",
+"market_demand": "High"
+},
+
+"longan": {
+"category": "fruit",
+"type": "tropical_fruit",
+"growing_period_days": 1000,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "10-18 tons/acre",
+"market_demand": "Medium"
+},
+
+"jackfruit": {
+"category": "fruit",
+"type": "tropical_fruit",
+"growing_period_days": 1200,
+"soil_type": "Deep loam",
+"water_requirement": "Moderate",
+"average_yield": "20-40 tons/acre",
+"market_demand": "High"
+},
+
+"soursop": {
+"category": "fruit",
+"type": "tropical_fruit",
+"growing_period_days": 900,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "15-25 tons/acre",
+"market_demand": "High"
+},
+
+"custard_apple": {
+"category": "fruit",
+"type": "tropical_fruit",
+"growing_period_days": 800,
+"soil_type": "Sandy loam",
+"water_requirement": "Low",
+"average_yield": "10-18 tons/acre",
+"market_demand": "Medium"
+},
+
+"sapodilla": {
+"category": "fruit",
+"type": "tropical_fruit",
+"growing_period_days": 900,
+"soil_type": "Well-drained",
+"water_requirement": "Low",
+"average_yield": "12-20 tons/acre",
+"market_demand": "Medium"
+},
+
+"carambola": {
+"category": "fruit",
+"type": "exotic_fruit",
+"growing_period_days": 800,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "10-16 tons/acre",
+"market_demand": "Medium"
+},
+
+"persimmon": {
+"category": "fruit",
+"type": "temperate_fruit",
+"growing_period_days": 1000,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "12-22 tons/acre",
+"market_demand": "High"
+},
+
+"quince": {
+"category": "fruit",
+"type": "temperate_fruit",
+"growing_period_days": 1000,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "10-18 tons/acre",
+"market_demand": "Medium"
+},
+
+"mulberry": {
+"category": "fruit",
+"type": "berry_tree",
+"growing_period_days": 800,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "15-30 tons/acre",
+"market_demand": "High"
+},
+
+"cranberry": {
+"category": "fruit",
+"type": "berry",
+"growing_period_days": 150,
+"soil_type": "Acidic wet soil",
+"water_requirement": "High",
+"average_yield": "8-14 tons/acre",
+"market_demand": "High"
+},
+
+"gooseberry": {
+"category": "fruit",
+"type": "berry",
+"growing_period_days": 120,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "6-12 tons/acre",
+"market_demand": "Medium"
+},
+
+"currant": {
+"category": "fruit",
+"type": "berry",
+"growing_period_days": 150,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "6-10 tons/acre",
+"market_demand": "Medium"
+},
+
+"black_currant": {
+"category": "fruit",
+"type": "berry",
+"growing_period_days": 150,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "6-12 tons/acre",
+"market_demand": "High"
+},
+
+"red_currant": {
+"category": "fruit",
+"type": "berry",
+"growing_period_days": 150,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "5-10 tons/acre",
+"market_demand": "Medium"
+},
+
+"olive": {
+"category": "fruit",
+"type": "oil_fruit",
+"growing_period_days": 1200,
+"soil_type": "Rocky loam",
+"water_requirement": "Low",
+"average_yield": "10-20 tons/acre",
+"market_demand": "Very High"
+},
+
+"acai": {
+"category": "fruit",
+"type": "berry",
+"growing_period_days": 900,
+"soil_type": "Wet tropical soil",
+"water_requirement": "High",
+"average_yield": "8-15 tons/acre",
+"market_demand": "Very High"
+},
+
+"durian": {
+"category": "fruit",
+"type": "tropical_fruit",
+"growing_period_days": 1200,
+"soil_type": "Deep loam",
+"water_requirement": "High",
+"average_yield": "15-30 tons/acre",
+"market_demand": "High"
+},
+
+"breadfruit": {
+"category": "fruit",
+"type": "starch_fruit",
+"growing_period_days": 1000,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "20-40 tons/acre",
+"market_demand": "High"
+},
+
+"guarana": {
+"category": "fruit",
+"type": "stimulant_fruit",
+"growing_period_days": 900,
+"soil_type": "Amazon loam",
+"water_requirement": "High",
+"average_yield": "5-10 tons/acre",
+"market_demand": "Medium"
+},
+
+"barberry": {
+"category": "fruit",
+"type": "berry",
+"growing_period_days": 120,
+"soil_type": "Well-drained",
+"water_requirement": "Low",
+"average_yield": "6-10 tons/acre",
+"market_demand": "Low"
+},
+
+"sea_buckthorn": {
+"category": "fruit",
+"type": "berry",
+"growing_period_days": 800,
+"soil_type": "Sandy",
+"water_requirement": "Low",
+"average_yield": "8-14 tons/acre",
+"market_demand": "High"
+},
+
+"medlar": {
+"category": "fruit",
+"type": "temperate_fruit",
+"growing_period_days": 1000,
+"soil_type": "Loamy",
+"water_requirement": "Moderate",
+"average_yield": "10-16 tons/acre",
+"market_demand": "Low"
+},
+
+"rambutan": {
+"category": "fruit",
+"type": "tropical_fruit",
+"growing_period_days": 1000,
+"soil_type": "Loamy",
+"water_requirement": "High",
+"average_yield": "12-22 tons/acre",
+"market_demand": "High"
+},
+
+"feijoa": {
+"category": "fruit",
+"type": "subtropical_fruit",
+"growing_period_days": 900,
+"soil_type": "Well-drained",
+"water_requirement": "Moderate",
+"average_yield": "10-18 tons/acre",
+"market_demand": "Medium"
+},
+
+"jabuticaba": {
+"category": "fruit",
+"type": "exotic_fruit",
+"growing_period_days": 1200,
+"soil_type": "Loamy",
+"water_requirement": "High",
+"average_yield": "8-15 tons/acre",
+"market_demand": "Medium"
+}

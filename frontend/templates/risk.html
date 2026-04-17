@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3>📊 Financial Risk Dashboard</h3>
+
+<div class="row">
+
+    <div class="col-md-4">
+        <div class="card">
+            <h5>👥 Users</h5>
+            <div id="users"></div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <h5>💰 Revenue</h5>
+            <div id="revenue"></div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <h5>⚠ Risk Level</h5>
+            <div id="risk"></div>
+        </div>
+    </div>
+
+</div>
+
+<div class="card mt-4">
+    <h5>📉 Risk Breakdown</h5>
+    <div id="details"></div>
+</div>
+
+<script>
+const API = "http://127.0.0.1:8000";
+
+async function loadRisk() {
+
+    const res = await fetch(`${API}/admin/risk-dashboard`);
+    const data = await res.json();
+
+    users.innerHTML = `
+        Total: ${data.users.total}<br>
+        Active Subs: ${data.users.active_subscriptions}
+    `;
+
+    revenue.innerHTML = "KES " + data.finance.platform_revenue;
+
+    risk.innerHTML = `
+        <b>${data.risk.risk_level}</b><br>
+        Index: ${data.risk.risk_index}
+    `;
+
+    details.innerHTML = `
+        Fraud Cases: ${data.risk.fraud_cases}<br>
+        Withdrawal Risks: ${data.risk.withdrawal_risks}<br>
+        Blacklisted Users: ${data.risk.banned_users}
+    `;
+}
+
+setInterval(loadRisk, 3000);
+loadRisk();
+</script>
+
+{% endblock %}

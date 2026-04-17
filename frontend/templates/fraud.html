@@ -1,0 +1,317 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3 class="fw-bold mb-4">
+🛡️ Fraud Detection Center
+</h3>
+
+<!-- TOP SUMMARY -->
+
+<div class="row">
+
+<div class="col-md-4">
+
+<div class="glass-card">
+
+<h6>⚠️ Flagged Users</h6>
+
+<h2 id="fraud_users">0</h2>
+
+<p class="text-muted">Users under review</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="glass-card">
+
+<h6>🚨 Suspicious Transactions</h6>
+
+<h2 id="fraud_tx">0</h2>
+
+<p class="text-muted">Marketplace alerts</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="glass-card">
+
+<h6>🧠 AI Risk Level</h6>
+
+<h2 id="risk_level">Low</h2>
+
+<p class="text-muted">System-wide risk status</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- FRAUD ALERTS TABLE -->
+
+<div class="row mt-4">
+
+<div class="col-md-12">
+
+<div class="glass-card">
+
+<h5>📜 Fraud Alerts Log</h5>
+
+<hr>
+
+<table class="table table-hover">
+
+<thead>
+
+<tr>
+
+<th>User</th>
+<th>Activity</th>
+<th>Risk Score</th>
+<th>Status</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="fraudTable">
+
+<tr>
+
+<td colspan="5" class="text-center text-muted">
+
+No fraud detected yet
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- AI ANALYSIS PANEL -->
+
+<div class="row mt-4">
+
+<div class="col-md-6">
+
+<div class="glass-card">
+
+<h5>🧠 AI Fraud Scanner</h5>
+
+<p class="text-muted">
+Analyze a transaction or user manually
+</p>
+
+<input
+id="fraud_input"
+class="form-control mt-2"
+placeholder="Enter user / transaction ID"
+/>
+
+<button
+class="btn btn-modern mt-3"
+onclick="scanFraud()"
+>
+
+Scan
+
+</button>
+
+<div id="fraud_result" class="mt-3 text-muted">
+
+AI results will appear here...
+
+</div>
+
+</div>
+
+</div>
+
+<!-- QUICK ACTIONS -->
+
+<div class="col-md-6">
+
+<div class="glass-card">
+
+<h5>⚡ Quick Actions</h5>
+
+<hr>
+
+<button class="btn btn-danger w-100 mb-2"
+onclick="clearFraud()">
+
+Clear All Alerts
+
+</button>
+
+<button class="btn btn-outline-dark w-100"
+onclick="refreshFraud()">
+
+Refresh Data
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* ---------------- LOAD FRAUD DATA ---------------- */
+
+async function loadFraud() {
+
+const res = await fetch("/fraud/list");
+
+const data = await res.json();
+
+document.getElementById("fraud_users").innerText =
+data.users;
+
+document.getElementById("fraud_tx").innerText =
+data.transactions;
+
+document.getElementById("risk_level").innerText =
+data.risk;
+
+let html = "";
+
+data.alerts.forEach(a => {
+
+html += `
+<tr>
+
+<td>${a.user}</td>
+
+<td>${a.activity}</td>
+
+<td>${a.score}</td>
+
+<td>
+
+<span class="badge bg-${a.score > 70 ? 'danger' : 'warning'}">
+
+${a.score > 70 ? 'High Risk' : 'Medium'}
+
+</span>
+
+</td>
+
+<td>
+
+<button class="btn btn-sm btn-dark"
+onclick="blockUser('${a.user}')">
+
+Block
+
+</button>
+
+</td>
+
+</tr>
+`;
+
+});
+
+document.getElementById("fraudTable").innerHTML = html;
+
+}
+
+
+/* ---------------- SCAN FRAUD ---------------- */
+
+async function scanFraud() {
+
+const input =
+document.getElementById("fraud_input").value;
+
+const res = await fetch("/fraud/scan", {
+
+method: "POST",
+
+headers: {
+"Content-Type": "application/json"
+},
+
+body: JSON.stringify({
+input
+})
+
+});
+
+const data = await res.json();
+
+document.getElementById("fraud_result").innerText =
+data.result;
+
+}
+
+
+/* ---------------- BLOCK USER ---------------- */
+
+async function blockUser(user) {
+
+await fetch("/blacklist/add", {
+
+method: "POST",
+
+headers: {
+"Content-Type": "application/json"
+},
+
+body: JSON.stringify({
+name: user,
+phone: "unknown",
+reason: "Fraud detected"
+})
+
+});
+
+alert("User blocked: " + user);
+
+loadFraud();
+
+}
+
+
+/* ---------------- ACTIONS ---------------- */
+
+function clearFraud() {
+
+fetch("/fraud/clear");
+
+loadFraud();
+
+}
+
+function refreshFraud() {
+
+loadFraud();
+
+}
+
+/* INIT */
+
+loadFraud();
+
+</script>
+
+{% endblock %}

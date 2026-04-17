@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tamil AI • Command Cockpit</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<style>
+
+/* ================= GLOBAL ================= */
+body {
+margin:0;
+overflow:hidden;
+background:black;
+font-family:system-ui;
+color:white;
+}
+
+/* ================= HUD LAYER ================= */
+.hud {
+position:absolute;
+z-index:10;
+pointer-events:none;
+}
+
+/* TOP BAR */
+.topbar {
+top:0;
+left:0;
+right:0;
+height:55px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 20px;
+background:rgba(0,0,0,0.35);
+backdrop-filter: blur(14px);
+border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+/* LEFT PANEL */
+.left {
+top:70px;
+left:15px;
+width:260px;
+padding:15px;
+background:rgba(0,0,0,0.4);
+backdrop-filter: blur(18px);
+border:1px solid rgba(255,255,255,0.1);
+border-radius:14px;
+}
+
+/* RIGHT PANEL */
+.right {
+top:70px;
+right:15px;
+width:280px;
+padding:15px;
+background:rgba(0,0,0,0.4);
+backdrop-filter: blur(18px);
+border:1px solid rgba(255,255,255,0.1);
+border-radius:14px;
+}
+
+/* BOTTOM BAR */
+.bottom {
+bottom:0;
+left:0;
+right:0;
+height:80px;
+display:flex;
+gap:15px;
+padding:10px 20px;
+background:rgba(0,0,0,0.35);
+backdrop-filter: blur(18px);
+border-top:1px solid rgba(255,255,255,0.08);
+}
+
+/* DATA CARD */
+.card {
+padding:10px;
+margin-bottom:10px;
+background:rgba(255,255,255,0.05);
+border-radius:10px;
+font-size:14px;
+}
+
+/* AI INPUT */
+.ai-box {
+position:absolute;
+bottom:100px;
+left:50%;
+transform:translateX(-50%);
+width:420px;
+z-index:11;
+display:flex;
+gap:10px;
+}
+
+input {
+flex:1;
+padding:12px;
+border-radius:10px;
+border:none;
+background:rgba(255,255,255,0.1);
+color:white;
+backdrop-filter: blur(10px);
+}
+
+button {
+padding:12px 16px;
+border:none;
+border-radius:10px;
+background:#00c2ff;
+color:black;
+cursor:pointer;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- 3D CANVAS -->
+<canvas id="scene"></canvas>
+
+<!-- ================= HUD ================= -->
+
+<div class="hud topbar">
+<div>🌌 TAMIL AI • COMMAND COCKPIT</div>
+<div id="clock"></div>
+</div>
+
+<div class="hud left">
+<div class="card">🌍 Earth Status: Stable</div>
+<div class="card">🌱 Crop Network: Online</div>
+<div class="card">📡 Sensors: 128 Active</div>
+<div class="card">🚁 Drones: 4 In Flight</div>
+</div>
+
+<div class="hud right">
+<div class="card">🤖 AI Core: Active</div>
+<div class="card">⚠ Alerts: 2 New</div>
+<div class="card">📊 Market: Stable</div>
+<div class="card">🔐 Security: Green</div>
+</div>
+
+<div class="hud bottom">
+<div class="card">Soil 68%</div>
+<div class="card">Temp 22°C</div>
+<div class="card">Humidity 78%</div>
+<div class="card">Yield +12%</div>
+</div>
+
+<!-- AI COMMAND INPUT -->
+<div class="ai-box">
+<input id="cmd" placeholder="Ask Tamil AI... (e.g. scan field A)">
+<button onclick="runCommand()">EXEC</button>
+</div>
+
+<script>
+
+/* ================= CLOCK ================= */
+setInterval(()=>{
+document.getElementById("clock").innerText =
+new Date().toLocaleTimeString();
+},1000);
+
+/* ================= THREE JS WORLD ================= */
+
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(
+75,
+window.innerWidth/window.innerHeight,
+0.1,
+2000
+);
+
+camera.position.set(0,120,300);
+
+const renderer = new THREE.WebGLRenderer({
+canvas:document.getElementById("scene"),
+antialias:true
+});
+
+renderer.setSize(window.innerWidth,window.innerHeight);
+
+/* LIGHT */
+const light = new THREE.PointLight(0xffffff,2);
+scene.add(light);
+
+/* SUN CORE */
+const sun = new THREE.Mesh(
+new THREE.SphereGeometry(20,32,32),
+new THREE.MeshBasicMaterial({color:0xffcc33})
+);
+scene.add(sun);
+
+/* STAR FIELD */
+const starsGeo = new THREE.BufferGeometry();
+const count = 5000;
+const pos = new Float32Array(count*3);
+
+for(let i=0;i<count*3;i++){
+pos[i]=(Math.random()-0.5)*2000;
+}
+
+starsGeo.setAttribute("position", new THREE.BufferAttribute(pos,3));
+
+scene.add(new THREE.Points(
+starsGeo,
+new THREE.PointsMaterial({color:0xffffff,size:1})
+));
+
+/* PLANETS */
+function planet(size,color,distance,speed){
+
+const mesh = new THREE.Mesh(
+new THREE.SphereGeometry(size,32,32),
+new THREE.MeshStandardMaterial({color})
+);
+
+const pivot = new THREE.Object3D();
+scene.add(pivot);
+pivot.add(mesh);
+mesh.position.x = distance;
+
+return {mesh,pivot,speed};
+
+}
+
+const earth = planet(6,0x3399ff,120,0.02);
+const mars = planet(4,0xff5533,160,0.015);
+
+/* CAMERA DRIFT */
+let t = 0;
+
+/* ================= MAIN LOOP ================= */
+function animate(){
+
+requestAnimationFrame(animate);
+
+t += 0.0018;
+
+camera.position.x = Math.sin(t)*420;
+camera.position.z = Math.cos(t)*420;
+camera.lookAt(0,0,0);
+
+/* motion */
+earth.pivot.rotation.y += earth.speed;
+mars.pivot.rotation.y += mars.speed;
+
+sun.rotation.y += 0.001;
+
+renderer.render(scene,camera);
+
+}
+
+animate();
+
+/* ================= COMMAND ENGINE ================= */
+
+function runCommand(){
+
+const cmd = document.getElementById("cmd").value;
+
+if(!cmd) return;
+
+/* BASIC SIMULATED AI RESPONSE LAYER */
+
+console.log("COMMAND:",cmd);
+
+alert("TAMIL AI EXECUTING: " + cmd);
+
+/* later we will connect real backend here */
+}
+
+/* RESIZE */
+window.addEventListener("resize",()=>{
+
+camera.aspect = window.innerWidth/window.innerHeight;
+camera.updateProjectionMatrix();
+renderer.setSize(window.innerWidth,window.innerHeight);
+
+});
+
+</script>
+
+</body>
+</html>

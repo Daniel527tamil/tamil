@@ -1,0 +1,33 @@
+import pandas as pd
+from sklearn.ensemble import RandomForestRegressor
+import joblib
+import os
+
+# 1. Ensure directory exists
+os.makedirs('models/predictive', exist_ok=True)
+
+# 2. Load your dataset
+# Using the same data structure as the crop recommender
+try:
+    df = pd.read_csv("data/datasets/crop_recommendation/Crop_recommendation.csv")
+    
+    # For yield prediction, we need a numerical target. 
+    # If your dataset doesn't have 'yield', we'll simulate it for this example:
+    if 'yield' not in df.columns:
+        df['yield'] = (df['nitrogen'] * 0.1 + df['rainfall'] * 0.2) / 10
+    
+    # 3. Prepare Features (X) and Target (y)
+    X = df[['nitrogen', 'phosphorus', 'potassium', 'temperature', 'humidity', 'ph', 'rainfall']]
+    y = df['yield']
+
+    # 4. Train the Model
+    model = RandomForestRegressor(n_estimators=100, random_state=42)
+    model.fit(X, y)
+
+    # 5. Save as .pkl
+    model_path = 'models/predictive/yield_model.pkl'
+    joblib.dump(model, model_path)
+    print(f"✅ Success: {model_path} has been created.")
+
+except FileNotFoundError:
+    print("❌ Error: CSV dataset not found. Please run your download script first.")

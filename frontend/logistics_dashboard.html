@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3>🚚 Logistics Dashboard</h3>
+
+<div class="row">
+
+    <!-- SUMMARY -->
+    <div class="col-md-4">
+        <div class="card">
+            <h5>📊 Overview</h5>
+            <div id="summary">
+                Loading...
+            </div>
+        </div>
+    </div>
+
+    <!-- LIVE DELIVERIES -->
+    <div class="col-md-8">
+        <div class="card">
+            <h5>📦 Active Deliveries</h5>
+
+            <div id="deliveryList"></div>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+const API = "http://127.0.0.1:8000";
+
+
+/* ---------------- LOAD DELIVERIES ---------------- */
+async function loadDeliveries() {
+
+    const res = await fetch(`${API}/delivery/all`);
+    const data = await res.json();
+
+    let assigned = 0;
+    let picked = 0;
+    let transit = 0;
+    let delivered = 0;
+
+    let html = "";
+
+    data.forEach(d => {
+
+        if (d.status === "assigned") assigned++;
+        if (d.status === "picked") picked++;
+        if (d.status === "in_transit") transit++;
+        if (d.status === "delivered") delivered++;
+
+        html += `
+        <div style="border:1px solid #333; padding:10px; margin-top:10px; border-radius:8px;">
+            <b>🚚 Driver:</b> ${d.driver} <br>
+            <b>📦 Order:</b> ${d.order_id} <br>
+            <b>📍 From:</b> ${d.pickup} → ${d.dropoff} <br>
+            <b>Status:</b> 
+            <span style="color:yellow">${d.status}</span>
+        </div>
+        `;
+    });
+
+    document.getElementById("deliveryList").innerHTML = html;
+
+    document.getElementById("summary").innerHTML = `
+        <b>Assigned:</b> ${assigned} <br>
+        <b>Picked:</b> ${picked} <br>
+        <b>In Transit:</b> ${transit} <br>
+        <b>Delivered:</b> ${delivered}
+    `;
+}
+
+
+/* AUTO REFRESH */
+setInterval(loadDeliveries, 3000);
+loadDeliveries();
+
+</script>
+
+{% endblock %}

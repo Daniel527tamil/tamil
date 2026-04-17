@@ -1,0 +1,176 @@
+
+/* ----------------------------
+🌌 GLOBAL SPACE THEME
+---------------------------- */
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: radial-gradient(circle at center, #02040a, #000000);
+  color: #cfefff;
+  overflow: hidden;
+}
+
+/* ----------------------------
+🧊 GLASS PANEL CORE
+---------------------------- */
+
+.glass {
+  background: rgba(10, 20, 40, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(0, 229, 255, 0.15);
+  border-radius: 14px;
+  box-shadow: 0 0 30px rgba(0, 229, 255, 0.08);
+}
+
+/* ----------------------------
+📟 HUD TEXT STYLING
+---------------------------- */
+
+h1, h2, h3, h4, h5 {
+  color: #00e5ff;
+  letter-spacing: 1px;
+}
+
+.title {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: rgba(0, 229, 255, 0.7);
+}
+
+.value {
+  font-size: 22px;
+  font-weight: bold;
+  color: #dffbff;
+}
+
+/* ----------------------------
+🌍 HUD PANELS
+---------------------------- */
+
+.panel {
+  padding: 15px;
+}
+
+.right-panel {
+  padding: 15px;
+}
+
+/* ----------------------------
+📊 CARD STYLE (MISSION WIDGETS)
+---------------------------- */
+
+.cardx {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(0, 229, 255, 0.1);
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.cardx:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.15);
+}
+
+/* ----------------------------
+🚀 COMMAND BAR
+---------------------------- */
+
+.command-box {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 650px;
+  display: flex;
+  gap: 10px;
+}
+
+.command-box input {
+  flex: 1;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(0, 229, 255, 0.3);
+  color: #00e5ff;
+  outline: none;
+  border-radius: 8px;
+}
+
+.command-box input:focus {
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+}
+
+.command-box button {
+  background: linear-gradient(90deg, #00e5ff, #007bff);
+  border: none;
+  padding: 12px 18px;
+  color: black;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.command-box button:hover {
+  transform: scale(1.05);
+}
+
+/* ----------------------------
+🌌 AI OUTPUT CONSOLE
+---------------------------- */
+
+#aiOutput {
+  font-family: monospace;
+  font-size: 12px;
+  background: rgba(0,0,0,0.4);
+  color: #bff6ff;
+  overflow-y: auto;
+  max-height: 300px;
+  padding: 10px;
+}
+
+/* ----------------------------
+🌍 3D EARTH AREA
+---------------------------- */
+
+#earth {
+  background: radial-gradient(circle, #001018, #000);
+}
+
+/* ----------------------------
+✨ GLOW ANIMATIONS
+---------------------------- */
+
+@keyframes glow {
+  0% { box-shadow: 0 0 5px #00e5ff; }
+  50% { box-shadow: 0 0 20px #00e5ff; }
+  100% { box-shadow: 0 0 5px #00e5ff; }
+}
+
+.glow {
+  animation: glow 2s infinite;
+}
+
+/* ----------------------------
+📡 SCROLLBAR STYLE
+---------------------------- */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #00e5ff;
+  border-radius: 10px;
+}
+
+/* ----------------------------
+🛰️ SMALL HUD DETAILS
+---------------------------- */
+
+small {
+  color: rgba(200, 240, 255, 0.6);
+}

@@ -1,0 +1,20 @@
+import kagglehub
+import os
+
+def download_datasets():
+    print("--- Starting Dataset Downloads ---")
+    
+    # 1. Crop Recommendation (Tabular CSV)
+    # Includes Nitrogen, Phosphorus, Potassium, Temperature, Humidity, pH, and Rainfall.
+    print("Fetching Crop Recommendation data...")
+    crop_path = kagglehub.dataset_download("atharvaingle/crop-recommendation-dataset")
+    print(f"Crop dataset saved to: {crop_path}")
+
+    # 2. PlantVillage (Disease Images)
+    # Includes 50,000+ images of healthy and diseased leaves.
+    print("Fetching PlantVillage Disease images...")
+    disease_path = kagglehub.dataset_download("emmarex/plantdisease")
+    print(f"Disease dataset saved to: {disease_path}")
+
+if __name__ == "__main__":
+    download_datasets()

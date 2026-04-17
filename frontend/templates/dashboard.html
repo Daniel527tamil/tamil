@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tamil AI • Global Agri Command Center</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+
+  <style>
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at center, #050814, #000);
+      color: #d0f0ff;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    /* ---------------- HUD LAYOUT ---------------- */
+    .hud-container {
+      display: grid;
+      grid-template-columns: 300px 1fr 320px;
+      height: 100vh;
+    }
+
+    /* ---------------- LEFT PANEL ---------------- */
+    .panel {
+      background: rgba(10, 15, 30, 0.7);
+      backdrop-filter: blur(20px);
+      border-right: 1px solid rgba(0,255,255,0.1);
+      padding: 15px;
+    }
+
+    /* ---------------- CENTER (EARTH VIEW) ---------------- */
+    #earth {
+      width: 100%;
+      height: 100vh;
+      background: black;
+    }
+
+    /* ---------------- RIGHT PANEL ---------------- */
+    .right-panel {
+      background: rgba(10, 15, 30, 0.7);
+      backdrop-filter: blur(20px);
+      border-left: 1px solid rgba(0,255,255,0.1);
+      padding: 15px;
+    }
+
+    /* ---------------- CARDS ---------------- */
+    .cardx {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(0,255,255,0.15);
+      padding: 12px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+    }
+
+    .title {
+      color: #00e5ff;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    .value {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    /* ---------------- COMMAND INPUT ---------------- */
+    .command-box {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      display: flex;
+    }
+
+    input {
+      flex: 1;
+      padding: 10px;
+      background: rgba(0,0,0,0.6);
+      border: 1px solid rgba(0,255,255,0.3);
+      color: white;
+    }
+
+    button {
+      background: #00e5ff;
+      border: none;
+      padding: 10px 15px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="hud-container">
+
+  <!-- LEFT PANEL -->
+  <div class="panel">
+    <h5>🌾 FARM STATUS</h5>
+
+    <div class="cardx">
+      <div class="title">SOIL HEALTH</div>
+      <div class="value">87%</div>
+    </div>
+
+    <div class="cardx">
+      <div class="title">MOISTURE</div>
+      <div class="value">72%</div>
+    </div>
+
+    <div class="cardx">
+      <div class="title">YIELD FORECAST</div>
+      <div class="value">+18%</div>
+    </div>
+
+    <div class="cardx">
+      <div class="title">DRONE STATUS</div>
+      <div class="value">4 ACTIVE</div>
+    </div>
+  </div>
+
+  <!-- CENTER EARTH VIEW -->
+  <div id="earth"></div>
+
+  <!-- RIGHT PANEL -->
+  <div class="right-panel">
+
+    <h5>🤖 TAMIL AI CORE</h5>
+
+    <div id="aiOutput" class="cardx" style="height: 300px; overflow:auto;">
+      SYSTEM READY...
+    </div>
+
+    <div class="cardx">
+      <div class="title">WEATHER</div>
+      <div class="value" id="weather">Loading...</div>
+    </div>
+
+    <div class="cardx">
+      <div class="title">MISSION STATUS</div>
+      <div class="value">STANDBY</div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- COMMAND INPUT -->
+<div class="command-box">
+  <input id="cmd" placeholder="Enter command: scan crops, deploy drones, analyze field..." />
+  <button onclick="sendCommand()">EXEC</button>
+</div>
+
+<script>
+
+  // ---------------- THREE.JS EARTH ----------------
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+
+  renderer.setSize(window.innerWidth * 0.6, window.innerHeight);
+  document.getElementById("earth").appendChild(renderer.domElement);
+
+  const geometry = new THREE.SphereGeometry(2, 64, 64);
+  const material = new THREE.MeshBasicMaterial({ color: 0x00e5ff, wireframe: true });
+  const earth = new THREE.Mesh(geometry, material);
+
+  scene.add(earth);
+  camera.position.z = 5;
+
+  function animate(){
+    requestAnimationFrame(animate);
+    earth.rotation.y += 0.002;
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  // ---------------- COMMAND SYSTEM ----------------
+  async function sendCommand(){
+
+    const cmd = document.getElementById("cmd").value;
+
+    const res = await fetch("/api/command", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ command: cmd })
+    });
+
+    const data = await res.json();
+
+    document.getElementById("aiOutput").innerHTML =
+      `<pre>${data.response}</pre>`;
+  }
+
+  // ---------------- WEATHER LOAD ----------------
+  async function loadWeather(){
+
+    const res = await fetch("/api/weather?location=Nairobi");
+    const data = await res.json();
+
+    document.getElementById("weather").innerText =
+      data.weather.temperature + "°C | " + data.weather.condition;
+  }
+
+  loadWeather();
+
+</script>
+
+</body>
+
+<script src="/static/js/live_sync.js"></script>
+</html>

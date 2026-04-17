@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3>🗺 Live Delivery Map</h3>
+
+<div class="card">
+    <div id="map" style="height:500px;"></div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+<script>
+const API = "http://127.0.0.1:8000";
+
+let map = L.map('map').setView([-1.286389, 36.817223], 12);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19
+}).addTo(map);
+
+let markers = {};
+
+
+/* LOAD LIVE DATA */
+async function loadMap() {
+
+    const res = await fetch(`${API}/delivery/all`);
+    const data = await res.json();
+
+    data.forEach(d => {
+
+        const id = d.delivery_id;
+        const loc = d.location;
+
+        if (!loc) return;
+
+        if (markers[id]) {
+            map.removeLayer(markers[id]);
+        }
+
+        markers[id] = L.marker([loc.lat, loc.lng])
+            .addTo(map)
+            .bindPopup(`
+                <b>Driver:</b> ${d.driver}<br>
+                <b>Status:</b> ${d.status}<br>
+                <b>Order:</b> ${d.order_id}
+            `);
+    });
+}
+
+
+/* AUTO REFRESH */
+setInterval(loadMap, 3000);
+loadMap();
+
+</script>
+
+{% endblock %}

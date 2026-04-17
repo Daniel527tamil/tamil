@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+tensorflow  # or torch for Vision
+scikit-learn
+pandas
+requests    # for Weather APIs
